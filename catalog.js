@@ -1,5 +1,6 @@
 // Add verified products here. Fields: partNumber, type, minGHz, maxGHz,
-// and optional name. Use 0 for DC, or null for an unspecified endpoint.
+// and optional name and datasheet (PDF filename from the datasheets folder).
+// Use 0 for DC, or null for an unspecified endpoint.
 const products = [];
 const productTypes = ["Cryogenic attenuator", "Cryogenic filter"];
 const form = document.querySelector("#filters");
@@ -56,6 +57,15 @@ function render() {
     quote.setAttribute("aria-label", `Request a quote for ${product.partNumber}`);
     quote.href = quoteLink(product.partNumber, product.type, band(product));
     card.append(heading, details, quote);
+    const filename = product.datasheet;
+    if (typeof filename === "string" && /^[a-z0-9][a-z0-9_. -]*\.pdf$/i.test(filename)) {
+      const datasheet = document.createElement("a");
+      datasheet.className = "button secondary";
+      datasheet.textContent = "View datasheet (PDF)";
+      datasheet.setAttribute("aria-label", `View datasheet for ${product.partNumber} (PDF)`);
+      datasheet.href = `./datasheets/${encodeURIComponent(filename)}`;
+      card.append(datasheet);
+    }
     results.append(card);
   }
 }
