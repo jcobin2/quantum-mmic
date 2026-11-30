@@ -26,12 +26,47 @@
     @media(max-width:820px){.links a:not(.nav-cta){display:none}.hero{padding-top:75px;min-height:auto}.hero-grid,.section-head,.eng-grid,.applications,.contact-box{grid-template-columns:1fr}.chip-scene{max-width:450px;width:100%;margin:10px auto 0}.signal-row{grid-template-columns:1fr 1fr}.signal-item:nth-child(3){border-top:1px solid var(--line)}.signal-item:nth-child(4){border-top:1px solid var(--line)}.products{grid-template-columns:1fr}.product{min-height:330px}.section-head{gap:24px}.eng-grid,.applications{gap:45px}.contact-box{padding:40px}.contact-side{align-self:start}}
     @media(max-width:500px){.wrap{width:min(calc(100% - 28px),var(--max))}nav{height:72px}.brand img{width:146px}h1{font-size:3.05rem}.hero{padding-top:58px}.signal-row{grid-template-columns:1fr}.signal-item{border-right:1px solid var(--line);border-top:1px solid var(--line)}section{padding:80px 0}.contact-box{padding:28px}.foot{flex-direction:column}.button{width:100%}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit{animation:none}.product{transition:none}}
+    #store{scroll-margin-top:82px;padding-block:clamp(3rem,7vw,6rem)}
+    #store :focus-visible{outline:3px solid #72ddff;outline-offset:3px}
+    #store .catalog-intro,#store .inquiry p,#store #status{color:var(--muted)}
+    #store form,#store .inquiry,#store .product{background:var(--panel);border:1px solid var(--line);padding:clamp(1rem,3vw,2rem)}
+    #store form{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:1rem;align-items:end}
+    #store label{display:grid;gap:.35rem;min-width:0;font-weight:600}
+    #store :is(input,select,button){font:inherit;min-height:44px;border:1px solid #47729c;border-radius:4px;padding:.55rem .75rem;background:var(--bg);color:var(--ink)}
+    #store :is(input,select){width:100%;color-scheme:dark}
+    #store button{cursor:pointer}
+    #store #results{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin:0;padding:0}
+    #store .product{min-height:0}
+    #store .product h2,#store .inquiry h2{font-size:1.25rem;line-height:1.35;letter-spacing:normal;margin:0}
+    #store .inquiry{margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    #store .inquiry p{margin:.35rem 0 0}
+    @media(max-width:820px){#store form{grid-template-columns:1fr 1fr}}
+    @media(max-width:500px){#store form{grid-template-columns:1fr}}
   </style>
+  <script src="catalog.js" defer></script>
 </head>
 <body>
-  <header><nav class="wrap"><a class="brand" href="#top" aria-label="Quantum MMIC home"><img src="quantum-mmic-logo.png" alt="Quantum MMIC"></a><div class="links"><a href="#products">Products</a><a href="#engineering">Engineering</a><a href="#applications">Applications</a><a href="#contact">Contact</a><a class="nav-cta" href="store.html">Store</a></div></nav></header>
+  <header><nav class="wrap"><a class="brand" href="#top" aria-label="Quantum MMIC home"><img src="quantum-mmic-logo.png" alt="Quantum MMIC"></a><div class="links"><a href="#products">Products</a><a href="#engineering">Engineering</a><a href="#applications">Applications</a><a href="#contact">Contact</a><a class="nav-cta" href="#store">Store</a></div></nav></header>
   <main id="top">
     <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow mono">Cryogenic RF hardware</div><h1>Signal integrity at the <span>quantum limit.</span></h1><p class="lead">Monolithic microwave components engineered for the demanding thermal, noise, and signal-control requirements of quantum computing systems.</p><div class="actions"><a class="button primary" href="#products">Explore components <span>→</span></a><a class="button secondary" href="mailto:sales@quantum-mmic.com?subject=Custom%20cryogenic%20MMIC%20inquiry">Discuss an application</a></div></div><div class="chip-scene" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="chip"><span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span><span class="pin p4"></span><b>QMMIC</b></div></div></div></section>
+    <section class="wrap" id="store" aria-labelledby="store-heading">
+      <p class="mono">Product catalog</p>
+      <h2 id="store-heading">Find a part</h2>
+      <p class="catalog-intro">Search by part number, product type, or frequency range. Request a quote for pricing and availability.</p>
+      <form id="filters" role="search" aria-label="Filter products">
+        <label>Part number<input id="search" type="search" placeholder="Enter a part number" autocomplete="off"></label>
+        <label>Product type<select id="type"><option value="">All product types</option></select></label>
+        <label>Frequency range<select id="frequency"><option value="">All frequencies</option></select></label>
+        <button type="reset">Clear filters</button>
+      </form>
+      <noscript><p>Enable JavaScript to filter the catalog, or use the quote link below.</p></noscript>
+      <p id="status" role="status"></p>
+      <ul id="results" aria-label="Catalog results"></ul>
+      <div class="inquiry" role="region" aria-labelledby="inquiry-heading">
+        <div><h2 id="inquiry-heading">Need a quote for a specific part?</h2><p>Include the part number or frequency range, and the quantity you need.</p></div>
+        <a class="button primary" id="general-quote" href="mailto:sales@quantum-mmic.com?subject=Quantum%20MMIC%20quote%20request">Request a quote</a>
+      </div>
+    </section>
     <div class="signal"><div class="wrap signal-row"><div class="signal-item"><strong>Cryogenic-ready</strong><small>Built for low-temperature systems</small></div><div class="signal-item"><strong>Microwave performance</strong><small>Designed for signal fidelity</small></div><div class="signal-item"><strong>Compact integration</strong><small>MMIC-scale implementation</small></div><div class="signal-item"><strong>Application support</strong><small>From selection to integration</small></div></div></div>
     <section id="products"><div class="wrap"><div class="section-head"><div><span class="mono">01 / Product families</span><h2>Control the signal.<br>Protect the qubit.</h2></div><p class="section-copy">Purpose-built components for microwave lines inside dilution refrigerators and other cryogenic test environments. Contact our team for current configurations and engineering data.</p></div><div class="products"><article class="product"><span class="num">QMA SERIES</span><div class="product-icon"><div class="circuit"></div></div><h3>Cryogenic attenuators</h3><p>Integrated attenuation solutions for thermalizing microwave lines, reducing noise, and controlling drive power across cryogenic stages.</p><div class="tags"><span>LOW-TEMP</span><span>RF / MW</span><span>INTEGRATED</span></div></article><article class="product"><span class="num">QMF SERIES</span><div class="product-icon"><div class="circuit filter-icon"></div></div><h3>Cryogenic filters</h3><p>Compact filtering solutions developed to suppress unwanted spectral content and improve signal quality in sensitive quantum systems.</p><div class="tags"><span>FILTERING</span><span>LOW-LOSS</span><span>COMPACT</span></div></article><article class="product"><span class="num">CUSTOM PROGRAMS</span><div class="product-icon"><div class="circuit custom-icon"></div></div><h3>Custom MMIC solutions</h3><p>Application-specific microwave IC development for unique frequency plans, packaging constraints, and cryogenic architectures.</p><div class="tags"><span>CUSTOM</span><span>DESIGN</span><span>INTEGRATION</span></div></article></div></div></section>
     <section class="engineering" id="engineering"><div class="wrap eng-grid"><div><span class="mono">02 / Engineering approach</span><h2>Designed around the cold chain.</h2><ul class="feature-list"><li>Cryogenic-first component architecture</li><li>Microwave design focused on clean signal delivery</li><li>Integration support for quantum control hardware</li><li>Custom development for research and commercial platforms</li></ul></div><div class="stat-grid"><div class="stat"><b>Thermal</b><span>Solutions developed for staged cryogenic environments.</span></div><div class="stat"><b>Microwave</b><span>Careful control of signal path and spectral behavior.</span></div><div class="stat"><b>Integrated</b><span>Compact monolithic implementation for dense systems.</span></div><div class="stat"><b>Collaborative</b><span>Direct engineering engagement from concept onward.</span></div></div></div></section>
