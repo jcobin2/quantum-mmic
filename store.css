@@ -1,0 +1,32 @@
+:root{color-scheme:dark;--ink:#f2f8ff;--muted:#a8c7dc;--line:#24486c;--panel:#07172a;--bg:#020817;--navy:#01215f;--cyan:#00a9fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+.wrap{width:min(calc(100% - 2rem),1180px);margin-inline:auto}
+header{background:#f7fbff;color:var(--navy);border-bottom:1px solid #dae7f6}
+nav,nav div{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+nav{min-height:76px}
+nav img{display:block;width:min(188px,42vw);height:auto}
+a{color:inherit}
+nav a{text-decoration:none;font-weight:650}
+nav [aria-current]{color:#005a86;text-decoration:underline;text-underline-offset:.3em}
+main{padding-block:clamp(2rem,7vw,6rem)}
+.eyebrow{font:500 .85rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6ad7ff}
+h1{margin:.4rem 0;font-size:clamp(3rem,9vw,6rem);line-height:1;letter-spacing:-.06em}
+.intro,.inquiry p,footer,#status,.product p{color:var(--muted)}
+.intro{max-width:65ch;margin-bottom:2rem}
+form,.inquiry,.product{border:1px solid var(--line);background:var(--panel);padding:clamp(1rem,3vw,2rem)}
+form{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:1rem;align-items:end}
+label{display:grid;gap:.35rem;font-weight:600;min-width:0}
+input,select,button,.button{font:inherit;border:1px solid #47729c;padding:.55rem .75rem;min-height:44px;border-radius:.25rem}
+input,select{background:var(--bg);color:var(--ink);width:100%}
+button{background:transparent;color:var(--ink);cursor:pointer}
+.button{display:inline-flex;align-items:center;background:var(--cyan);color:#021020;font-weight:700;text-decoration:none;justify-content:center}
+:focus-visible{outline:3px solid #72ddff;outline-offset:3px}
+header :focus-visible{outline-color:var(--navy)}
+#results{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.product h2,.inquiry h2{margin:0;font-size:1.25rem}
+.inquiry{margin-top:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap}
+.inquiry p{margin:.35rem 0 0}
+footer{border-top:1px solid var(--line);padding-block:1rem 2rem}
+@media(max-width:800px){form{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
