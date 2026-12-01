@@ -1,7 +1,16 @@
 // Add verified products here. Fields: partNumber, type, minGHz, maxGHz,
 // and optional name and datasheet (PDF filename from the datasheets folder).
 // Use 0 for DC, or null for an unspecified endpoint.
-const products = [];
+const products = [
+  {
+    partNumber: "QM-LPF-133",
+    type: "Cryogenic filter",
+    name: "Low-pass filter",
+    minGHz: 0,
+    maxGHz: 13.3,
+    datasheet: "QM-LPF-133.pdf",
+  },
+];
 const productTypes = ["Cryogenic attenuator", "Cryogenic filter"];
 const form = document.querySelector("#filters");
 const search = document.querySelector("#search");
