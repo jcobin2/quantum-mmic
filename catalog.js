@@ -3,12 +3,12 @@
 // Use 0 for DC, or null for an unspecified endpoint.
 const products = [
   {
-    partNumber: "QM-LPF-133",
+    partNumber: "QMMIC-LPF133",
     type: "Cryogenic filter",
     name: "Low-pass filter",
     minGHz: 0,
     maxGHz: 13.3,
-    datasheet: "QM-LPF-133.pdf",
+    datasheet: "QMMIC-LPF133.pdf",
   },
 ];
 const productTypes = ["Cryogenic attenuator", "Cryogenic filter"];
